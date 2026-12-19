@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090411">
+<title>For Mrs. Ji ❤️</title>
+<style>
+:root{--pink:#ff39cb;--pink2:#ff78e2;--purple:#a44cff;--ink:#090411;--panel:#160b24;--white:#fff0ff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--ink);color:var(--white)}
+body{font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 0%,#38104e 0%,#160921 45%,#08040e 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ff5cde 1px,transparent 1.5px);background-size:83px 83px,127px 127px;background-position:0 0,40px 24px}
+body:after{content:"♥  ✦  ♥  ✧  ♥";position:fixed;inset:auto 0 0;text-align:center;color:#ff47d3;opacity:.22;letter-spacing:2rem;pointer-events:none}
+#app{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:18px}
+.page{display:none;width:min(100%,900px);min-height:min(86svh,780px);padding:clamp(18px,4vw,38px);border:1.5px solid var(--pink);border-radius:24px;background:linear-gradient(145deg,rgba(34,11,48,.97),rgba(10,5,18,.97));box-shadow:0 0 14px #ff36d5,0 0 42px #a12cff55,inset 0 0 24px #ff36d522;position:relative;overflow:hidden}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;animation:enter .38s ease}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1,h2,.script{font-family:"Brush Script MT","Segoe Script",cursive;color:#ff9ae9;text-shadow:0 0 10px #ff22cb,0 0 24px #d72aff;margin:.18em 0;text-align:center}
+h1{font-size:clamp(2.7rem,8vw,5.1rem)}h2{font-size:clamp(2rem,6vw,3.1rem)}
+p{font-size:clamp(1rem,2.5vw,1.18rem);line-height:1.65;text-align:center;max-width:720px;margin:.55em auto}
+.kicker{font:700 .8rem Arial,sans-serif;letter-spacing:.16em;color:#ffb5ef;text-align:center}
+.sub{color:#ffe0fb;font-style:italic}
+.progress{order:-2;position:absolute;left:20px;right:20px;top:12px;height:3px;background:#49224f;border-radius:9px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:#ff55dc;box-shadow:0 0 8px #ff55dc;transition:width .3s}
+.page > img.page-reference,
+.page > img.art{
+  order:-1;
+  display:block;
+  width:100%;
+  max-height:36vh;
+  object-fit:contain;
+  object-position:center;
+  margin:14px auto 14px;
+  border-radius:14px;
+  filter:drop-shadow(0 0 16px #ff24d4);
+  flex:0 0 auto;
+}
+.art.tall{max-height:39vh}.art.small{max-height:24vh}
+button{border:1.5px solid #ff66df;border-radius:999px;background:linear-gradient(120deg,#64166d,#a21b82);color:white;padding:12px 23px;font-weight:bold;letter-spacing:.04em;box-shadow:0 0 12px #ff28d5;cursor:pointer}
+button:active{transform:scale(.97)}button:disabled{opacity:.38;cursor:not-allowed}
+.nav{display:flex;gap:14px;justify-content:space-between;margin-top:auto;padding-top:18px;width:100%;flex:0 0 auto}.nav button{min-width:110px}
+.card{width:min(100%,690px);padding:18px;border:1px solid #ff5bdf;border-radius:18px;background:rgba(33,12,47,.85);box-shadow:inset 0 0 16px #ff34d522}
+.chat{width:min(100%,540px);background:#120d18;border:1px solid #9a56aa;border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:10px;font-family:Arial,sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #684875;padding-bottom:12px;font-weight:bold}
+.msg{max-width:83%;padding:10px 13px;border-radius:17px;font-size:14px;background:#392842;align-self:flex-start;color:#fff}
+.msg.mine{background:linear-gradient(120deg,#7838a5,#b9318b);align-self:flex-end}
+.who{font-size:11px;color:#e8b2f0;margin-bottom:-8px}.who.mine{align-self:flex-end}
+.panelgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:730px}
+.mood{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px;border:1px solid #ff56d5;border-radius:14px;background:#2a1235;box-shadow:0 0 10px #c82dc955;text-align:center}
+.mood img{width:100%;max-width:185px;aspect-ratio:1;object-fit:cover;border-radius:10px;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px)}}
+.mood b{font-size:.92rem}.choices{display:grid;gap:10px;margin-top:16px}.choices button{border-radius:12px}
+.feedback{min-height:54px;color:#ffd2f4}
+.scratch{width:min(100%,600px);padding:22px;border:1px solid #ff5bdf;border-radius:18px;background:#210e30;text-align:center}
+#reveal{filter:blur(12px);transition:filter .8s;font-size:clamp(2rem,7vw,3.3rem);font-weight:bold;color:#ff8fe7}
+#reveal.open{filter:none}
+input[type=range]{width:100%;accent-color:#ff42d4}
+.music{position:fixed;right:14px;top:12px;z-index:4;background:#2b123b;padding:9px 13px;font-size:12px}
+@media(min-width:680px){.panelgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.page{min-height:82svh}}
+</style></head>
+<body>
+<audio id="bgAudio" loop preload="metadata"></audio>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ ROMANTIC: OFF</button>
+<main id="app">
+<section class="page active" data-page="0">
+<div class="progress"><span></span></div>
+<img class="page-reference" src="assets/panel-opening.png" alt="Opening page artwork">
+<div class="kicker">A LITTLE SURPRISE FOR YOU</div>
+<h1>HEY MRS. JI! 🤭</h1>
+<h2>YOUR MR. MADE THIS JUST FOR YOU... ❤️</h2>
+<p class="sub">FROM A RANDOM HELLO TO FOREVER MY FAVOURITE PERSON.</p>
+<p>A story that started with one Hello… ❤️</p>
+<button onclick="go(1)">START OUR JOURNEY ❤️</button>
+</section>
+
+<section class="page" data-page="1"><div class="progress"><span></span></div>
+<img class="page-reference" src="assets/panel-flashback.png" alt="Flashback page artwork">
+<h2>It Started So Casually…</h2>
+<p>Ek shaadi ka function… ek chhoti si nazar… phir Instagram par ek message. Aur uske baad shuru hui ek aisi conversation, jiske baare mein tab shayad hum dono ne socha bhi nahi tha.</p>
+<p>Shuruaat mein hum strangers hi the. Phir naam poochhe, baatein badhi, pehchaan badhi… aur dheere-dheere aap meri kahani ka woh hissa ban gayi jiske bina ab kahani adhoori lagti hai.</p>
+<div class="nav"><button onclick="go(0)">← BACK</button><button onclick="go(2)">NEXT →</button></div></section>
+
+<section class="page" data-page="2"><div class="progress"><span></span></div>
+<img class="art" src="assets/panel-flashback.png" alt="The first glance">
+<h2>The First Glance ❤️</h2><p>Ek shaadi ka function… ek chhoti si nazar… aur ek kahani ki shuruaat.</p>
+<p class="sub">Kabhi-kabhi sabse khaas kahaniyan bilkul casually shuru hoti hain. ❤️</p>
+<div class="nav"><button onclick="go(1)">← BACK</button><button onclick="go(3)">NEXT →</button></div></section>
+
+<section class="page" data-page="3"><div class="progress"><span></span></div>
+<img class="art" src="assets/panel-flashback.png" alt="Instagram connection">
+<h2>The Instagram Connection ❤️</h2><p>Ek follow… ek chhota sa hello… aur phir baatein shuru ho gayi.</p>
+<p class="sub">A random connection became our favourite story.</p>
+<div class="nav"><button onclick="go(2)">← BACK</button><button onclick="go(4)">NEXT →</button></div></section>
+
+<section class="page" data-page="4"><div class="progress"><span></span></div>
+<img class="art small" src="assets/panel-flashback.png" alt="6 May memory">
+<h2>6 May — Our First Hello ❤️</h2><p>6 May... woh din jab pehli baar baat hui thi. Ek normal si conversation, jiske baare mein tab shayad humne kuch khaas nahi socha tha.</p>
+<p>Aaj peeche mudkar dekhta hoon toh lagta hai, achha hua us din maine Hello bhej diya tha. ❤️</p>
+<div class="nav"><button onclick="go(3)">← BACK</button><button onclick="go(5)">NEXT →</button></div></section>
+
+<section class="page" data-page="5"><div class="progress"><span></span></div>
+<img class="art small" src="assets/panel-flashback.png" alt="22 May memory">
+<h2>22 May — Our Story Begins ❤️</h2><p>Aur phir aaya 22 May... woh din jisne humari kahani ko ek naya naam diya.</p>
+<p>6 May ko aap meri zindagi mein aayi thi, aur 22 May ko humne ek-doosre ko apna bana liya. ❤️</p>
+<div class="nav"><button onclick="go(4)">← BACK</button><button onclick="go(6)">NEXT →</button></div></section>
+
+<section class="page" data-page="6"><div class="progress"><span></span></div>
+<h2>OUR FIRST CONVERSATION ❤️</h2>
+<div class="chat">
+<div class="top"><span>Mrs. Ji</span><span>☎　▣　⋮</span></div>
+<div class="who">you</div><div class="msg">Hello ❤️</div>
+<div class="who mine">me</div><div class="msg mine">Heyy ❤️</div>
+<div class="who">you</div><div class="msg">How do you know me?</div>
+<div class="who mine">me</div><div class="msg mine">Aapki ID suggest ki, toh mai follow kr li.</div>
+</div><p class="sub">The first little conversation of our story. ❤️</p>
+<div class="nav"><button onclick="go(5)">← BACK</button><button onclick="go(7)">NEXT →</button></div></section>
+
+<section class="page" data-page="7"><div class="progress"><span></span></div>
+<img class="page-reference" src="assets/panel-personality.png" alt="Personality page artwork">
+<h2>YOUR PERSONALITY ❤️</h2><p class="sub">Every Mood of Yours Is My Favourite Story. ❤️</p>
+<div class="card"><p>Pata nahi kab main aapke liye ek random Instagram ID se aapka Sir Ji ban gaya... aur aap meri favourite notification.</p>
+<p>Aap kabhi bachchon jaisi cute hoti hain, kabhi meri teacher bankar daantti hain, kabhi mujh par haq jatati hain, kabhi care karti hain... aur kabhi itna pareshan karti hain ki samajh nahi aata aapko manaun ya khud rooth jaun. 😂 Lekin aapki ye saari versions meri favourite hain.</p></div>
+<div class="nav"><button onclick="go(6)">← BACK</button><button onclick="go(8)">NEXT →</button></div></section>
+
+<section class="page" data-page="8"><div class="progress"><span></span></div>
+<h2>Aapke Alag-Alag Moods ❤️</h2>
+<div class="panelgrid">
+<div class="mood"><img src="assets/mood-1.png" alt="Cute & Childish"><b>Cute & Childish 🥹</b></div>
+<div class="mood"><img src="assets/mood-2.png" alt="Funny & Crazy"><b>Funny & Crazy 😂</b></div>
+<div class="mood"><img src="assets/mood-3.png" alt="Sweet & Caring"><b>Sweet & Caring ❤️</b></div>
+<div class="mood"><img src="assets/mood-4.png" alt="Gussa Wali Madam"><b>Gussa Wali Madam 😤</b></div>
+<div class="mood"><img src="assets/mood-5.png" alt="Possessive & Haq Jatane Wali"><b>Possessive & Haq Jatane Wali 🤭</b></div>
+<div class="mood"><img src="assets/mood-6.png" alt="Emotional & Sensitive"><b>Emotional & Sensitive 🥺</b></div>
+</div><div class="nav"><button onclick="go(7)">← BACK</button><button onclick="go(9)">NEXT →</button></div></section>
+
+<section class="page" data-page="9"><div class="progress"><span></span></div>
+<h2>Mommy Wala Moment 🥹</h2><p>Aur ek cheez jo mujhe aapki sabse zyada pyaari lagti hai... aapka meri mommy ban jaana. 🥹</p>
+<p>Kabhi mujhe daantna, kabhi samjhana, kabhi meri fikr karna aur kabhi aise behave karna jaise main duniya ka sabse bada shararti bachcha hoon. Aapke andar ka ye caring wala side mujhe bahut special feel karata hai.</p>
+<p>Waise Mrs. Ji, girlfriend banne aayi thi ya meri mummy? 😂❤️</p>
+<div class="nav"><button onclick="go(8)">← BACK</button><button onclick="go(10)">NEXT →</button></div></section>
+
+<section class="page" data-page="10"><div class="progress"><span></span></div>
+<h2>Gussa Wali Madam 😤</h2><p>Aur haan Riya Ji... aapka gussa! 😂 Sach bataun toh kabhi-kabhi aapko manane se zyada maza aapko thoda aur chidhane mein aata hai. Pata hota hai ki madam gussa hongi, phir bhi shararat karne se khud ko rok nahi paata.</p>
+<p>Lekin phir aapko pyaar se manana, aapka maan jaana... ye bhi toh apni relationship ka ek cute sa hissa hai. Bas ek baat yaad rakhna, aap gussa hoti rehna, main manata rahunga... par kabhi-kabhi bina gussa dilaye bhi muskura diya kijiye, madam! 😂❤️</p>
+<div class="nav"><button onclick="go(9)">← BACK</button><button onclick="go(11)">NEXT →</button></div></section>
+
+<section class="page" data-page="11"><div class="progress"><span></span></div>
+<img class="page-reference" src="assets/panel-funzone.png" alt="Fun Zone page artwork">
+<h2>How Well Do You Know Your Mr.?</h2>
+<div class="card"><p id="qnum">Question 1 of 3</p><h2 id="question">Mujhe sabse jyada kya pasand h junk food me?</h2><div class="choices" id="choices"></div><p class="feedback" id="feedback" aria-live="polite"></p><button id="quizNext" style="display:none">NEXT QUESTION →</button></div>
+<div class="nav"><button onclick="go(10)">← BACK</button><button id="quizFinish" onclick="go(12)" style="display:none">NEXT →</button></div></section>
+
+<section class="page" data-page="12"><div class="progress"><span></span></div>
+<img class="page-reference" src="assets/panel-secret.png" alt="Little Secret page artwork">
+<h2>Little Secret 🤫</h2><div class="scratch"><p>Main aapko pyaar se ek special nickname bulata hoon… guess kijiye kya?</p><p>Hint: P se shuru hota hai. ❤️</p>
+<div id="reveal">PATNI JI ❤️<br><span style="font-size:1rem">Aapko apni patni banakar rahunga 🤭</span></div>
+<p class="sub">Scratch to reveal your little secret.</p><input id="scratch" type="range" min="0" max="100" value="0"></div>
+<div class="nav"><button onclick="go(11)">← BACK</button><button id="secretNext" onclick="go(13)">NEXT →</button></div></section>
+
+<section class="page" data-page="13"><div class="progress"><span></span></div>
+<img class="art" src="assets/panel-future.png" alt="Future couple illustration">
+<h2>To Be Continued… ❤️</h2><p>Abhi toh kitni saari baatein baaki hain, kitni saari shararatein aur kitni saari memories banana baaki hain.</p>
+<p>Aage bhi aapka gussa, meri shararatein, aapki care aur humari nok-jhok chalti rehni chahiye.</p>
+<p class="sub">The best chapters are still waiting for us. ❤️</p>
+<div class="nav"><button onclick="go(12)">← BACK</button><button onclick="go(14)">NEXT →</button></div></section>
+
+<section class="page" data-page="14"><div class="progress"><span></span></div>
+<img class="art tall" src="assets/approved-birthday-cake.png" alt="Birthday cake photo">
+<img class="page-reference" src="assets/panel-birthday.png" alt="Birthday finale banner">
+<h2>Happy Birthday, Mrs. Ji! 🎂</h2>
+<p class="sub">To the most beautiful girl ❤️</p>
+<div class="card"><p>Pata nahi aapko kitna ehsaas hai ki aap meri life mein kitni special hain. Aapki care, aapka gussa, aapki shararatein aur mera khayal rakhne ka aapka apna andaaz... ye sab meri life ko khoobsurat banate hain.</p>
+<p>Main bas chahta hoon ki aap hamesha aise hi muskuraati rahen. Aapke sapne poore hon, aapko duniya ki saari khushiyan milen.</p>
+<p>Aur haan Mrs. Ji, mujhe daantna, pareshan karna aur meri mommy banna kabhi band mat kijiyega. 😂</p>
+<p><b>I love you so much my wife. ❤️</b><br><b>— Aapka Mr. ❤️</b></p></div>
+<div class="nav"><button onclick="go(13)">← BACK</button><button onclick="go(15)">NEXT →</button></div></section>
+
+<section class="page" data-page="15"><div class="progress"><span></span></div>
+<img class="page-reference" src="assets/panel-ending.png" alt="Ending page artwork">
+<h1>THE END?</h1><h2>NO… JUST ANOTHER BEGINNING. ❤️</h2><p class="sub">More Memories. More Madness. More Us. ❤️</p>
+<div class="nav"><button onclick="go(14)">← BACK</button></div></section>
+</main>
+<script>
+let current=0, musicOn=false, audioCtx=null, notesTimer=null;
+const bgAudio=document.getElementById('bgAudio');
+// Apna romantic MP3 file use karna ho toh assets/romantic-song.mp3 daal ke niche wali line uncomment karo:
+// bgAudio.src='assets/romantic-song.mp3';
+
+function go(n){
+  document.querySelectorAll('.page').forEach(p=>{
+    const active=Number(p.dataset.page)===n;
+    p.classList.toggle('active',active);
+    if(active)p.querySelector('.progress span').style.width=((n+1)/16*100)+'%';
+  });
+  current=n;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+const qs=[
+  {q:"Mujhe sabse jyada kya pasand h junk food me?",a:["Pizza","Momos","Burger"],correct:1,note:"Momos toh favourite hain hi… par kabhi Sir Ji ko bhi treat de dena! 😂❤️"},
+  {q:"Mera all time favorite song?",a:["Ghar Se Nikalte Hi","Tum Hi Ho","Kesariya"],correct:0,note:"Ghar se nikalta hu har roj bss apke tk nhi pahuch pata,"},
+  {q:"Mere romantic hone ka reason?",a:["Your smile","Your slim waist","Your eyes"],correct:1,note:"Your slim waist… that's my weakness, Mrs. Ji! 🤭❤️"}
+];
+let qi=0;
+
+function renderQuiz(){
+  const q=qs[qi];
+  const nextBtn=document.getElementById('quizNext');
+  const finishBtn=document.getElementById('quizFinish');
+  document.getElementById('qnum').textContent=`Question ${qi+1} of ${qs.length}`;
+  document.getElementById('question').textContent=q.q;
+  document.getElementById('feedback').textContent='';
+  nextBtn.style.display='none';
+  finishBtn.style.display='none';
+
+  const c=document.getElementById('choices');
+  c.innerHTML='';
+  q.a.forEach((a,i)=>{
+    const b=document.createElement('button');
+    b.textContent=a;
+    b.onclick=()=>{
+      if(i===q.correct){
+        document.getElementById('feedback').textContent='Correct! ❤️ '+q.note;
+        if(qi<qs.length-1){
+          nextBtn.style.display='inline-block';
+        }else{
+          finishBtn.style.display='inline-block';
+        }
+      }else{
+        document.getElementById('feedback').textContent='Not quite, Mrs. Ji! Try again 🤭';
+        nextBtn.style.display='none';
+        finishBtn.style.display='none';
+      }
+    };
+    c.appendChild(b);
+  });
+}
+
+document.getElementById('quizNext').onclick=()=>{
+  if(qi<qs.length-1){
+    qi++;
+    renderQuiz();
+  }
+};
+
+document.getElementById('scratch').addEventListener('input',e=>{
+  if(+e.target.value>84)document.getElementById('reveal').classList.add('open');
+});
+
+function stopSynth(){if(notesTimer){clearTimeout(notesTimer);notesTimer=null;}}
+function toggleMusic(){
+  musicOn=!musicOn;
+  document.getElementById('musicBtn').textContent=musicOn?'♫ ROMANTIC: ON':'♫ ROMANTIC: OFF';
+  if(!musicOn){bgAudio.pause();stopSynth();return;}
+  if(bgAudio.src){
+    bgAudio.play().catch(()=>playRomanticPad());
+  }else{
+    playRomanticPad();
+  }
+}
+function playRomanticPad(){
+  try{
+    audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const progression=[
+      [261.63,329.63,392.00,493.88],
+      [220.00,261.63,329.63,392.00],
+      [174.61,220.00,261.63,349.23],
+      [196.00,246.94,293.66,392.00]
+    ];
+    let bar=0;
+    function chordTick(){
+      if(!musicOn||!audioCtx)return;
+      const now=audioCtx.currentTime, notes=progression[bar%progression.length];
+      notes.forEach((f,idx)=>{
+        const osc=audioCtx.createOscillator(), gain=audioCtx.createGain(), lp=audioCtx.createBiquadFilter();
+        osc.type='sine';
+        osc.frequency.setValueAtTime(f,now+idx*0.16);
+        lp.type='lowpass';
+        lp.frequency.setValueAtTime(950,now);
+        gain.gain.setValueAtTime(0.0001,now+idx*0.16);
+        gain.gain.exponentialRampToValueAtTime(0.022,now+idx*0.16+0.35);
+        gain.gain.exponentialRampToValueAtTime(0.0001,now+2.55);
+        osc.connect(lp);lp.connect(gain);gain.connect(audioCtx.destination);
+        osc.start(now+idx*0.16);osc.stop(now+2.6);
+      });
+      bar++;
+      notesTimer=setTimeout(chordTick,2400);
+    }
+    chordTick();
+  }catch(e){document.getElementById('musicBtn').textContent='♫ MUSIC UNAVAILABLE';}
+}
+renderQuiz();
+</script></body></html>
